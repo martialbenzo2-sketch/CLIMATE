@@ -118,4 +118,23 @@ setTimeout(checkMsgPop,1000);
 var s=null;try{s=JSON.parse(localStorage.getItem('vust_session')||'null')}catch(e){}
 if(s&&s.type=='admin')openAdmin();
 if(s&&s.type=='student'&&get('vust_users',{})[s.id])openStudent(s.id);
+</script>
+<!-- PRETTY POPUP -->
+<div id="prettyPopup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:white; padding:25px; border-radius:16px; width:85%; max-width:320px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+    <div style="font-size:40px;">🎉</div>
+    <p id="popupText" style="font-size:17px; font-weight:600; color:#111; margin:12px 0 20px;"></p>
+    <button onclick="closePopup()" style="background:#1a4d8f; color:white; border:none; padding:12px 30px; border-radius:10px; font-size:16px; font-weight:bold; width:100%;">OK</button>
+  </div>
+</div>
+
+<script>
+function showPopup(msg){
+  document.getElementById('popupText').innerText = msg;
+  let p = document.getElementById('prettyPopup');
+  p.style.display = 'flex';
+}
+function closePopup(){
+  document.getElementById('prettyPopup').style.display = 'none';
+}
 </script></body></html>
