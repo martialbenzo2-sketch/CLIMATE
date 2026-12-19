@@ -68,7 +68,8 @@ function makeUnits(code){var names=UNIT_NAMES[code]||[],n=sems(code),h="",idx=0;
 function get(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
 var role='student',cur=null,isAdmin=false,hist=['home'],ttCourse='BIT';
 function waLogin(){var ph=prompt("Enter your WhatsApp number e.g. 0700000000");if(!ph)return;var clean=ph.replace(/\D/g,"");if(clean.indexOf("0")==0)clean="256"+clean.slice(1);window.open("https://wa.me/"+clean+"?text="+encodeURIComponent("Hi VUST, I want to login to Campus Connect. My Student ID is:"),"_blank");alert("WhatsApp opened. Send your Student ID there, then login here with ID + Password.");}
-function shareWA(){var code=document.getElementById('exportCode').value;if(!code){alert("Generate Share Code first");return;}window.open("https://wa.me/?text="+encodeURIComponent("VUST CAMPUS CONNECT - Import Code:\n"+code),"_blank");}
+function shareWA(){var code=document.getElementById('exportCode').value;if(!code){showPopup
+  ("Generate Share Code first");return;}window.open("https://wa.me/?text="+encodeURIComponent("VUST CAMPUS CONNECT - Import Code:\n"+code),"_blank");}
 function changeTTCourse(){ttCourse=document.getElementById('ttCourse').value;showTT();}
 function showTT(){var tt=get('vust_tt',{});document.getElementById('ttCourseName').innerText=FULL[ttCourse]||ttCourse;document.getElementById('ttClassBox').innerText=tt[ttCourse+'_class']||TT_DATA[ttCourse].c;document.getElementById('ttExamBox').innerText=tt[ttCourse+'_exam']||TT_DATA[ttCourse].e;}
 function fill(){var h1="";for(var i=0;i<COURSES.length;i++){h1+='<option value="'+COURSES[i][0]+'">'+FULL[COURSES[i][0]]+' - '+COURSES[i][1]+'</option>';}document.getElementById('rcourse').innerHTML=h1;var h2="";for(var j=0;j<COURSES.length;j++){h2+='<option value="'+COURSES[j][0]+'">'+FULL[COURSES[j][0]]+'</option>';}document.getElementById('adminCourse').innerHTML=h2;var h3="";for(var k=0;k<COURSES.length;k++){h3+='<option value="'+COURSES[k][0]+'" '+(COURSES[k][0]=='BIT'?'selected':'')+'>'+FULL[COURSES[k][0]]+'</option>';}document.getElementById('ttCourse').innerHTML=h3;}
@@ -137,4 +138,8 @@ function showPopup(msg){
 function closePopup(){
   document.getElementById('prettyPopup').style.display = 'none';
 }
-</script></body></html>
+function closePopup(){
+  document.getElementById('prettyPopup').style.display = 'none';
+}
+window.alert = showPopup;
+</script></script></body></html>
