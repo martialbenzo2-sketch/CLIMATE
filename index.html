@@ -142,9 +142,9 @@ if(s&&s.type=='student'&&get('vust_users',{})[s.id])openStudent(s.id);
 </div>
 
 <script>
-let adminMessage = "Welcome to CLIMATE! Exams start Monday - bring your ID";
+let adminMessage = "Welcome to CLIMATE! This is to inform all Vust students graduation is on 12 January";
 window.addEventListener('load', function(){ if(adminMessage !== ""){ setTimeout(function(){ showPopup(adminMessage); }, 500); } });function showPopup(msg){
-  let adminMessage = "Welcome to CLIMATE! Exams start Monday - bring your ID";
+  let adminMessage = "Welcome to CLIMATE! This is to inform all Vust students graduation is on 12 January";
 window.addEventListener('load', function(){ if(adminMessage !== ""){ setTimeout(function(){ showPopup(adminMessage); }, 500); } });document.getElementById('popupText').innerText = msg;
   let p = document.getElementById('prettyPopup');
   p.style.display = 'flex';
@@ -156,5 +156,5 @@ function closePopup(){
   document.getElementById('prettyPopup').style.display = 'none';
 }
 window.alert = showPopup;
-window.addEventListener('load', function(){ setTimeout(function(){ showPopup("Welcome to CLIMATE! Exams start Monday - bring your ID"); }, 500); });
+window.addEventListener('load', function(){ setTimeout(function(){ showPopup("Welcome to CLIMATE! This is to inform all Vust students graduation is on 12 January"); }, 500); });
 </script></script></body></html>
