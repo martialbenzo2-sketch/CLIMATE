@@ -41,6 +41,7 @@ document.getElementById('newsText').innerText=atob(d.content);
 <div class="top"><b>🎓 VUST CAMPUS CONNECT</b><span><button class="bell" onclick="showNotifs()">🔔</button> <span class="badge" id="off">● OFFLINE</span></span></div>
 <div class="nav">
 <button onclick="nav('you',this)">👤 You</button><button onclick="nav('home',this)">🏠 Home</button><button onclick="nav('classTT',this)">📅 Class TT</button><button onclick="nav('examTT',this)">📝 Exams TT</button><button onclick="nav('library',this)">📚 Library</button><button onclick="nav('events',this)">🎉 Events</button><button onclick="nav('results',this)">🎓 Results</button><button onclick="nav('news',this)">📰 News</button><button onclick="nav('ann',this)">📢 Notifications</button>
+<button onclick="doLogout()">🚪 Logout</button>
 </div>
 <div class="box" id="ttPreview">
 <h3>📅 Class TT - <span id="ttCourseName">BIT</span></h3>
@@ -157,4 +158,5 @@ function closePopup(){
 }
 window.alert = showPopup;
 window.addEventListener('load', function(){ setTimeout(function(){ showPopup("Welcome to CLIMATE! This is to inform all Vust students graduation is on 12 January"); }, 500); });
+
 </script></script></body></html>
