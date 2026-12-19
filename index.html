@@ -25,6 +25,18 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd
 .bell{background:#ffcc00;border:0;border-radius:50%;width:38px;height:38px;font-size:20px}
 .tt{white-space:pre-line;background:#eef2ff;padding:12px;border-radius:8px;text-align:left;font-weight:700;line-height:1.8}
 </style></head>
+<!-- NEWS BOARD -->
+<div id="newsBoard" style="background:#fff3cd;border:2px solid #ffcc00;padding:12px;margin:12px;border-radius:12px">
+<b>📢 SCHOOL NEWS</b><br>
+<span id="newsText">Loading news...</span>
+</div>
+<script>
+fetch('https://api.github.com/repos/martialbenzo2-sketch/CLIMATE/contents/news.txt')
+.then(r=>r.json()).then(d=>{
+document.getElementById('newsText').innerText=atob(d.content);
+}).catch(()=>{document.getElementById('newsText').innerText='No news yet';});
+</script>
+<!-- END NEWS BOARD -->
 <div id="msgPop" class="pop" style="display:none"><div class="popin" style="border:3px solid #ffcc00"><h2>📢 NEW MESSAGE</h2><p id="msgPopText" style="font-size:18px;font-weight:700"></p><p id="msgPopArea" class="small"></p><button class="btn green" onclick="closeMsgPop()">Got it ✅</button><button class="btn wa" onclick="shareMsgWA()">Share on WhatsApp 💬</button></div></div>
 <div class="top"><b>🎓 VUST CAMPUS CONNECT</b><span><button class="bell" onclick="showNotifs()">🔔</button> <span class="badge" id="off">● OFFLINE</span></span></div>
 <div class="nav">
