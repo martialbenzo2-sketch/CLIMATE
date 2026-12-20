@@ -105,7 +105,7 @@ if(page=='classTT')html='<div class="tab"><h3>📅 Class TT - '+FULL[course]+'</
 if(page=='examTT')html='<div class="tab"><h3>📝 Exam TT - '+FULL[course]+'</h3><div class="tt">'+(tt[course+'_exam']||TT_DATA[course].e)+'</div></div>';
 if(page=='library'){var lh="";if(!lib||lib.length==0)lh="<div style='padding:20px'>📚 No books yet - Ask admin to add books</div>";for(var k=0;k<(lib||[]).length;k++){lh+="<div>"+lib[k].title+"</div>"}html+="<h2>Library</h2>"+lh}
 if(page=='events'||page=='news'){var list=posts||[];if(list.length==0)html+="<h2>News</h2><div style='padding:20px'>No news yet - Admin will post here</div>";for(var m=0;m<list.length;m++){html+="<div>"+list[m].title+"</div>"}}
-if(page=='results'){html="<h2>Results</h2><div style='padding:20px'>Results for "+(cur?cur.id:"you")+" - No results published yet</div>"}
+if(page=='results'){html="<h2>Results</h2><div style='padding:20px'>Results for "+(cur?cur.id:"you")+" - <br>CLM1101 Climate Change & Society - 78 (A)<br>ENV1102 Environmental Science - 65 (B)<br>MTH1103 Statistics - 71 (B+)<br>COM1104 Communication Skills - 82 (A)<br><br><i>Sample results - admin will replace with real marks</i></div>"}
 if(target)target.innerHTML=html;if(!isAdmin)document.getElementById('content').innerHTML=html;window.scrollTo(0,0);
 }
 function goBack(){if(hist.length>1){hist.pop();showPage(hist[hist.length-1]);}else{showPage('units');}}
